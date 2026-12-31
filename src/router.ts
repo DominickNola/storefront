@@ -6,8 +6,24 @@ export type Route =
   | { name: "refunds" }
   | { name: "not-found"; path: string };
 
-export function parseRoute(pathname: string): Route {
-  const clean = pathname.replace(/\/+$/, "") || "/";
+const KNOWN_APP_PATH = /^(\/|\/apps\/[a-z0-9-]+|\/terms|\/privacy|\/refunds)\/?$/;
+
+/**
+ * Returns true when the app is loaded behind a path-prefixed preview proxy
+ * (where window.location.pathname holds a proxy token rather than "/").
+ */
+export function isProxiedPathname(pathname: string): boolean {
+  return !KNOWN_APP_PATH.test(pathname);
+}
+
+export function parseRoute(pathname: string, hash = ""): Route {
+  // If running under a preview proxy path, read navigation state from location.hash
+  const source =
+    isProxiedPathname(pathname)
+      ? hash.replace(/^#/, "") || "/"
+      : pathname;
+
+  const clean = source.replace(/\/+$/, "") || "/";
   if (clean === "/") return { name: "home" };
   if (clean === "/terms") return { name: "terms" };
   if (clean === "/privacy") return { name: "privacy" };
@@ -18,11 +34,24 @@ export function parseRoute(pathname: string): Route {
 }
 
 export function navigate(path: string): void {
-  if (window.location.pathname === path) {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+
+  if (isProxiedPathname(window.location.pathname)) {
+    const targetHash = `#${normalized}`;
+    if (window.location.hash === targetHash) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    window.location.hash = targetHash;
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    return;
+  }
+
+  if (window.location.pathname === normalized) {
     window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
-  window.history.pushState({}, "", path);
+  window.history.pushState({}, "", normalized);
   window.dispatchEvent(new PopStateEvent("popstate"));
   window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
 }

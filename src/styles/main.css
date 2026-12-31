@@ -1251,7 +1251,7 @@ img {
   gap: 8px;
 }
 
-.legal-article a {
+.legal-article a:not(.btn) {
   color: var(--orange);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1598,7 +1598,16 @@ img {
     grid-template-columns: 1fr auto;
   }
 
+  .brand-lockup {
+    order: 1;
+  }
+
+  .header-right {
+    order: 2;
+  }
+
   .site-nav {
+    order: 3;
     grid-column: 1 / -1;
     justify-content: flex-start;
     padding-top: 8px;

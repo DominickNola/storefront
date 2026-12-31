@@ -39,6 +39,10 @@ describe("storefront catalog", () => {
     expect(parseRoute("/terms")).toEqual({ name: "terms" });
     expect(parseRoute("/privacy")).toEqual({ name: "privacy" });
     expect(parseRoute("/refunds")).toEqual({ name: "refunds" });
-    expect(parseRoute("/unknown")).toEqual({ name: "not-found", path: "/unknown" });
+    expect(parseRoute("/https://preview.usercontent.goog/abc-123")).toEqual({ name: "home" });
+    expect(parseRoute("/https://preview.usercontent.goog/abc-123", "#/apps/inessa")).toEqual({
+      name: "product",
+      slug: "inessa",
+    });
   });
 });

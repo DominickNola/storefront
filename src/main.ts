@@ -80,7 +80,7 @@ function renderPageBody(route: Route): string {
 }
 
 function render(): void {
-  const route = parseRoute(window.location.pathname);
+  const route = parseRoute(window.location.pathname, window.location.hash);
   updateDocumentMeta(route);
 
   appEl.innerHTML = `
@@ -230,5 +230,6 @@ document.addEventListener("keydown", (event) => {
 });
 
 window.addEventListener("popstate", render);
+window.addEventListener("hashchange", render);
 
 render();
