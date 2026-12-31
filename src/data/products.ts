@@ -1,6 +1,11 @@
 export type ProductStatus = "available" | "coming-soon";
 export type ProductCategory = "instruments" | "stage" | "cloud";
 
+const INESSA_IMG = new URL("../assets/inessa.jpg", import.meta.url).href;
+const SPACEPRINT_IMG = new URL("../assets/spaceprint.jpg", import.meta.url).href;
+const PROLINK_STAGE_IMG = new URL("../assets/prolink-stage.jpg", import.meta.url).href;
+const ALWAYS_HERE_IMG = new URL("../assets/always-here.jpg", import.meta.url).href;
+
 export interface ProductSpec {
   label: string;
   value: string;
@@ -66,7 +71,7 @@ export const PRODUCTS: Product[] = [
     priceUsd: 49,
     billingLabel: "ONE-TIME",
     version: "v1.0",
-    image: "/assets/inessa.jpg",
+    image: INESSA_IMG,
     imageAlt:
       "Inessa Harmonic Workstation interface showing the 3D harmonic corridor, 16-glyph modulation matrix, and real-time voice-leading engine",
     viewportHeader: "INESSA // HARMONIC WORKSTATION — C++20 VST3",
@@ -132,7 +137,7 @@ export const PRODUCTS: Product[] = [
     priceUsd: null,
     billingLabel: "COMING SOON",
     version: "PRE-RELEASE",
-    image: "/assets/spaceprint.jpg",
+    image: SPACEPRINT_IMG,
     imageAlt:
       "Spaceprint tactile hardware light interface showing acoustic RT60 impulse response waveform and Schroeder decay curve",
     viewportHeader: "SPACEPRINT // ACOUSTIC IR CAPTURE & M4L RECEIVER",
@@ -197,7 +202,7 @@ export const PRODUCTS: Product[] = [
     priceUsd: null,
     billingLabel: "COMING SOON",
     version: "PRE-RELEASE",
-    image: "/assets/prolink-stage.jpg",
+    image: PROLINK_STAGE_IMG,
     imageAlt:
       "Prolink Stage live 2-deck video mixer, Pro DJ Link telemetry deck monitors, and WebGL2 projection controls",
     viewportHeader: "PROLINK STAGE // PRO DJ LINK 2-DECK VIDEO ENGINE",
@@ -260,7 +265,7 @@ export const PRODUCTS: Product[] = [
     priceUsd: null,
     billingLabel: "IN DEVELOPMENT",
     version: "CLOUD // EDGE",
-    image: "/assets/always-here.jpg",
+    image: ALWAYS_HERE_IMG,
     imageAlt:
       "Always Here cloud companion interface concept showing edge sync state, presence timeline, and acoustic energy waveform",
     viewportHeader: "ALWAYS HERE // CLOUDFLARE EDGE COMPANION",
