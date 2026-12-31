@@ -10,6 +10,6 @@ export function resolveAssetUrl(viteUrl: string, moduleUrl: string = import.meta
     .replace(/\/src\/[^?#]*([?#].*)?$/, "/")
     .replace(/\/assets\/[^/]*([?#].*)?$/, "/");
 
-  const relativePath = viteUrl.replace(/^\/+/, "");
+  const relativePath = viteUrl.replace(/^(\.\/|\/)+/, "");
   return new URL(relativePath, appRoot).href;
 }
