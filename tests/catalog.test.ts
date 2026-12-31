@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { resolveAssetUrl } from "../src/data/assets";
 import { PRODUCTS, getFlagshipProduct, getProductBySlug } from "../src/data/products";
 import { parseRoute } from "../src/router";
 
@@ -44,5 +45,28 @@ describe("storefront catalog", () => {
       name: "product",
       slug: "inessa",
     });
+  });
+
+  it("preserves proxy path prefixes and subpaths when resolving image URLs", () => {
+    expect(
+      resolveAssetUrl(
+        "/src/assets/inessa.jpg",
+        "https://proxy.googleusercontent.goog/uuid-123/src/data/assets.ts",
+      ),
+    ).toBe("https://proxy.googleusercontent.goog/uuid-123/src/assets/inessa.jpg");
+
+    expect(
+      resolveAssetUrl(
+        "/assets/inessa-123.jpg",
+        "https://dominicklicciardi.com/assets/index-abc.js",
+      ),
+    ).toBe("https://dominicklicciardi.com/assets/inessa-123.jpg");
+
+    expect(
+      resolveAssetUrl(
+        "/assets/inessa-123.jpg",
+        "https://dominicknola.github.io/storefront/assets/index-abc.js",
+      ),
+    ).toBe("https://dominicknola.github.io/storefront/assets/inessa-123.jpg");
   });
 });

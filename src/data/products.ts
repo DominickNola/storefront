@@ -1,10 +1,16 @@
+import alwaysHereUrl from "../assets/always-here.jpg";
+import inessaUrl from "../assets/inessa.jpg";
+import prolinkStageUrl from "../assets/prolink-stage.jpg";
+import spaceprintUrl from "../assets/spaceprint.jpg";
+import { resolveAssetUrl } from "./assets";
+
 export type ProductStatus = "available" | "coming-soon";
 export type ProductCategory = "instruments" | "stage" | "cloud";
 
-const INESSA_IMG = new URL("../assets/inessa.jpg", import.meta.url).href;
-const SPACEPRINT_IMG = new URL("../assets/spaceprint.jpg", import.meta.url).href;
-const PROLINK_STAGE_IMG = new URL("../assets/prolink-stage.jpg", import.meta.url).href;
-const ALWAYS_HERE_IMG = new URL("../assets/always-here.jpg", import.meta.url).href;
+const INESSA_IMG = resolveAssetUrl(inessaUrl);
+const SPACEPRINT_IMG = resolveAssetUrl(spaceprintUrl);
+const PROLINK_STAGE_IMG = resolveAssetUrl(prolinkStageUrl);
+const ALWAYS_HERE_IMG = resolveAssetUrl(alwaysHereUrl);
 
 export interface ProductSpec {
   label: string;
